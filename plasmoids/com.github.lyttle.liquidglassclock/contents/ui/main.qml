@@ -150,6 +150,9 @@ PlasmoidItem {
             width: scene.width
             height: scene.height
             textureSize: Qt.size(scene.width * scene.dpr, scene.height * scene.dpr)
+            // Half-float keeps the gentle slopes of the blur from being cut into
+            // 8-bit steps, which showed up as banding in the shading.
+            format: ShaderEffectSource.RGBA16F
         }
 
         Image {
