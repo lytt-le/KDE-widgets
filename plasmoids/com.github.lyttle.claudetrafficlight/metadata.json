@@ -1,0 +1,19 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Id": "com.github.lyttle.claudetrafficlight",
+        "Name": "Agent Traffic Light",
+        "Description": "A red/yellow/green dot showing whether any Claude Code or OpenCode session needs input, is working, or is complete",
+        "Icon": "user-busy",
+        "Version": "1.1",
+        "License": "MIT",
+        "Category": "System Information",
+        "Authors": [
+            {
+                "Name": "lyttle"
+            }
+        ]
+    },
+    "X-Plasma-API-Minimum-Version": "6.0",
+    "X-Plasma-NotificationAreaCategory": "SystemServices"
+}

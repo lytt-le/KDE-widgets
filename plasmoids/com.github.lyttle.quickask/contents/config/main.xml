@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kcfg xmlns="http://www.kde.org/standards/kcfg/1.0"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:schemaLocation="http://www.kde.org/standards/kcfg/1.0
+                          http://www.kde.org/standards/kcfg/1.0/kcfg.xsd">
+    <kcfgfile name=""/>
+    <group name="General">
+        <entry name="model" type="String">
+            <label>Model id to ask</label>
+            <default>claude-haiku-4-5-20251001</default>
+        </entry>
+        <entry name="maxTokens" type="Int">
+            <label>Maximum answer length in tokens</label>
+            <default>1024</default>
+        </entry>
+        <entry name="systemPrompt" type="String">
+            <label>Instructions given to the model; blank uses the built-in one</label>
+            <default></default>
+        </entry>
+        <entry name="keepHistory" type="Bool">
+            <label>Let follow-up questions see the earlier turns</label>
+            <default>true</default>
+        </entry>
+        <entry name="shortcutSeeded" type="Bool">
+            <label>Whether the default keyboard shortcut has been applied once</label>
+            <default>false</default>
+        </entry>
+        <entry name="clearOnClose" type="Bool">
+            <label>Start a new conversation each time the popup is closed</label>
+            <default>false</default>
+        </entry>
+    </group>
+</kcfg>

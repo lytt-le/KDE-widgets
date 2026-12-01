@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <g fill="#ffffff">
+    <path d="M50 50 L54 6 Q50 0 46 6 Z"/>
+    <path d="M50 50 L83 23 Q80 16 73 19 Z"/>
+    <path d="M50 50 L94 46 Q100 50 94 54 Z"/>
+    <path d="M50 50 L73 81 Q80 84 83 77 Z"/>
+    <path d="M50 50 L46 94 Q50 100 54 94 Z"/>
+    <path d="M50 50 L17 77 Q20 84 27 81 Z"/>
+    <path d="M50 50 L6 54 Q0 50 6 46 Z"/>
+    <path d="M50 50 L27 19 Q20 16 17 23 Z"/>
+  </g>
+</svg>

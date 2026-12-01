@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kcfg xmlns="http://www.kde.org/standards/kcfg/1.0"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:schemaLocation="http://www.kde.org/standards/kcfg/1.0
+                          http://www.kde.org/standards/kcfg/1.0/kcfg.xsd">
+    <kcfgfile name=""/>
+    <group name="General">
+        <entry name="fontFamily" type="String">
+            <label>Font family used for the digits</label>
+            <default>Inter</default>
+        </entry>
+        <entry name="fontWeight" type="Int">
+            <label>Font weight (100 = Thin … 900 = Black)</label>
+            <default>800</default>
+        </entry>
+    </group>
+</kcfg>

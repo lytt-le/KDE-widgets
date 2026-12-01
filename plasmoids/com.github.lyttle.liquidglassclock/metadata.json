@@ -1,0 +1,18 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Id": "com.github.lyttle.liquidglassclock",
+        "Name": "Liquid Glass Clock",
+        "Description": "iOS-style liquid glass clock: the digits themselves are glass that refracts the wallpaper",
+        "Icon": "clock",
+        "Version": "1.1",
+        "License": "MIT",
+        "Category": "Date and Time",
+        "Authors": [
+            {
+                "Name": "lyttle"
+            }
+        ]
+    },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

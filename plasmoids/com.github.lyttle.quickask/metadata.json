@@ -1,0 +1,19 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Id": "com.github.lyttle.quickask",
+        "Name": "Quick Ask",
+        "Description": "Ask Claude a quick question from the panel, without opening a terminal",
+        "Icon": "help-hint",
+        "Version": "1.0",
+        "License": "MIT",
+        "Category": "Utilities",
+        "Authors": [
+            {
+                "Name": "lyttle"
+            }
+        ]
+    },
+    "X-Plasma-API-Minimum-Version": "6.0",
+    "X-Plasma-NotificationAreaCategory": "ApplicationStatus"
+}

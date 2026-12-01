@@ -1,0 +1,19 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Id": "com.github.lyttle.opencodecost",
+        "Name": "OpenCode Cost",
+        "Description": "Shows how much you have spent using OpenCode. Click for full usage stats.",
+        "Icon": "view-financial-budget",
+        "Version": "1.0",
+        "License": "MIT",
+        "Category": "System Information",
+        "Authors": [
+            {
+                "Name": "lyttle"
+            }
+        ]
+    },
+    "X-Plasma-API-Minimum-Version": "6.0",
+    "X-Plasma-NotificationAreaCategory": "SystemServices"
+}
