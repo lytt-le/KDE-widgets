@@ -14,6 +14,8 @@ Item {
     // Where this item's top-left sits on the screen, in logical pixels.
     property point screenOrigin
     property size screenSize
+    // Plasma screen number, so the right desktop's wallpaper is used.
+    property int screenIndex: -1
 
     property string wallpaperUrl: ""
     // The shape fills this item edge to edge, so it is captured with a
@@ -43,7 +45,8 @@ Item {
         running: true
         repeat: true
         triggeredOnStart: true
-        onTriggered: runner.connectSource("python3 '" + glass.scriptPath + "'")
+        onTriggered: runner.connectSource("python3 '" + glass.scriptPath + "'"
+                                         + (glass.screenIndex >= 0 ? " screen:" + glass.screenIndex : ""))
     }
 
     Item {
@@ -78,6 +81,9 @@ Item {
         ShaderEffectSource {
             id: blurSrc
             sourceItem: blurPass
+            // Half-float keeps the gentle slopes of the blur from being cut
+            // into 8-bit steps, which showed up as blocky shading.
+            format: ShaderEffectSource.RGBA16F
             hideSource: true
             live: true
             visible: false

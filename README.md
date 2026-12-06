@@ -44,6 +44,12 @@ systemctl --user daemon-reload && systemctl --user restart plasma-plasmashell
 
 To turn it off: `touch ~/.local/share/liquid-glass-panels/disabled` and restart plasmashell.
 
+To glass only some panels, list their containment ids (from
+`~/.config/plasma-org.kde.plasma.desktop-appletsrc`) in
+`~/.local/share/liquid-glass-panels/panels` and restart plasmashell, e.g.
+`echo 23 > ~/.local/share/liquid-glass-panels/panels`. Without that file every
+non-opaque panel gets the glass.
+
 ### Rebuilding shaders
 
 The `.frag.qsb` files are compiled from the `.frag` sources with Qt's `qsb`, e.g.

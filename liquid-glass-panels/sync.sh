@@ -10,6 +10,11 @@
 #
 # Turn the glass off:  touch ~/.local/share/liquid-glass-panels/disabled
 # and restart plasmashell (systemctl --user restart plasma-plasmashell).
+#
+# Only some panels:  put their containment ids (from
+# ~/.config/plasma-org.kde.plasma.desktop-appletsrc) in
+# ~/.local/share/liquid-glass-panels/panels, separated by spaces or newlines.
+# Without that file every non-opaque panel gets the glass.
 
 set -u
 HERE="$(cd "$(dirname "$0")" && pwd)"
@@ -42,10 +47,15 @@ touch "$MARKER"
 mkdir -p "$DST/contents/views/glass"
 cp "$HERE"/glass/GlassBackground.qml "$HERE"/glass/panelglass.frag.qsb "$HERE"/glass/wallpaper.py "$DST/contents/views/glass/"
 
-if ! python3 - "$DST/contents/views/Panel.qml" <<'EOF'
+PANELS=""
+[ -f "$HERE/panels" ] && PANELS="$(tr -cs '0-9' ' ' < "$HERE/panels")"
+
+if ! python3 - "$DST/contents/views/Panel.qml" "$PANELS" <<'EOF'
 import sys
 
 path = sys.argv[1]
+ids = [int(i) for i in sys.argv[2].split()]
+wanted = "true" if not ids else f"{ids}.indexOf(root.containment?.plasmoid?.id ?? -1) !== -1"
 src = open(path, encoding="utf-8").read()
 
 import_anchor = "import org.kde.plasma.plasmoid\n"
@@ -58,14 +68,17 @@ for anchor in (import_anchor, block_anchor, "id: translucentItem", "id: floating
 
 block = """    // Liquid glass, spliced in by ~/.local/share/liquid-glass-panels/sync.sh
     Glass.GlassBackground {
+        readonly property bool wanted: WANTED
         anchors.fill: floatingTranslucentItem
-        visible: root.panelOpacity !== 1
-        shapeItem: root.floatingness === 0 ? translucentItem : floatingTranslucentItem
+        visible: wanted && root.panelOpacity !== 1
+        // No shape on other panels, so their own background is never hidden.
+        shapeItem: !wanted ? null : root.floatingness === 0 ? translucentItem : floatingTranslucentItem
         screenOrigin: Qt.point(panel.x - panel.screenGeometry.x + floatingTranslucentItem.x,
                                panel.y - panel.screenGeometry.y + floatingTranslucentItem.y)
         screenSize: Qt.size(panel.screenGeometry.width, panel.screenGeometry.height)
+        screenIndex: root.containment?.plasmoid?.screen ?? -1
     }
-"""
+""".replace("WANTED", wanted)
 src = src.replace(import_anchor, import_anchor + 'import "glass" as Glass\n', 1)
 src = src.replace(block_anchor, block + block_anchor, 1)
 open(path, "w", encoding="utf-8").write(src)
