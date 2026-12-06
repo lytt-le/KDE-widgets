@@ -9,6 +9,8 @@ KCM.SimpleKCM {
     property int cfg_fontWeight
     property string cfg_fontFamilyDefault
     property int cfg_fontWeightDefault
+    property bool cfg_glassRim
+    property bool cfg_glassRimDefault
 
     readonly property var weights: [
         { value: 100, label: i18n("Thin") },
@@ -125,6 +127,13 @@ KCM.SimpleKCM {
             model: weights
             currentIndex: weights.findIndex(function (w) { return w.value === cfg_fontWeight; })
             onActivated: cfg_fontWeight = currentValue
+        }
+
+        QQC2.CheckBox {
+            Kirigami.FormData.label: i18n("Edge:")
+            text: i18n("Glass rim")
+            checked: cfg_glassRim
+            onToggled: cfg_glassRim = checked
         }
 
         QQC2.Label {

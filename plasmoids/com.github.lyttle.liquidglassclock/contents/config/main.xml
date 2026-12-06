@@ -13,5 +13,9 @@
             <label>Font weight (100 = Thin … 900 = Black)</label>
             <default>800</default>
         </entry>
+        <entry name="glassRim" type="Bool">
+            <label>Draw the liquid glass panels' bright rim around the digits</label>
+            <default>true</default>
+        </entry>
     </group>
 </kcfg>

@@ -18,6 +18,7 @@ layout(std140, binding = 0) uniform buf {
     float rimStrength;
     float hasBg;
     vec4 bgColor;
+    float glassRim;
 };
 
 layout(binding = 1) uniform sampler2D maskSharp;
@@ -58,6 +59,21 @@ vec2 smoothGradient(vec2 uv, vec2 texel)
         sum += ringSum * (4.0 / (r * float(N)));
     }
     return sum * 0.5;
+}
+
+// How far inside the sharp outline this pixel is, 0 (on it) .. 1 (more than
+// ~2px in). Same as the panel shader: taken from the sharp shape so the rim
+// is an even hairline all round, including tight curves and corners.
+float insideness(vec2 uv, vec2 texel)
+{
+    const int N = 12;
+    float m = 1.0;
+    for (int i = 0; i < N; ++i) {
+        float a = 6.2831853 * float(i) / float(N);
+        vec2 d = vec2(cos(a), sin(a)) * 2.0 * texel;
+        m = min(m, texture(maskSharp, uv + d).a);
+    }
+    return m;
 }
 
 void main()
@@ -122,6 +138,13 @@ void main()
     float gLen = length(grad);
     float facing = gLen > 1e-3 ? abs(dot(grad / gLen, normalize(L1.xy))) : 0.5;
     col += vec3(rimBand * mix(0.35, 1.0, facing) * rimStrength * edgeFade);
+
+    // Optional glass rim, as on the liquid glass panels: a bright, even-width
+    // line just inside the outline.
+    if (glassRim > 0.5) {
+        float glassBand = 1.0 - smoothstep(0.2, 0.9, insideness(uv, texel));
+        col += vec3(glassBand * mix(0.25, 0.7, facing) * 0.48 * edgeFade);
+    }
 
     col = mix(col, vec3(1.0), tintAmount * 0.06);
     col = clamp(col, 0.0, 1.0);

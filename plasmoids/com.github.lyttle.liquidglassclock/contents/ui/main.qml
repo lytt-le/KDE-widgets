@@ -199,6 +199,7 @@ PlasmoidItem {
             property real rimStrength: 0.35
             property real hasBg: bgImage.status === Image.Ready ? 1.0 : 0.0
             property color bgColor: root.wallpaperColor
+            property real glassRim: Plasmoid.configuration.glassRim ? 1.0 : 0.0
             fragmentShader: Qt.resolvedUrl("../shaders/glass.frag.qsb")
         }
     }
