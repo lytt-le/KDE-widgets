@@ -17,6 +17,7 @@ layout(std140, binding = 0) uniform buf {
     float tintAmount;
     float rimStrength;
     float hasBg;
+    vec4 bgColor;
 };
 
 layout(binding = 1) uniform sampler2D maskSharp;
@@ -90,6 +91,9 @@ void main()
         // One sample for all channels: splitting R/G/B by offset (dispersion)
         // left visible colour fringes around the digits.
         col = texture(bgTex, screenToBgUv(sp + dispPx)).rgb;
+    } else if (bgColor.a > 0.5) {
+        // Plain colour wallpaper: nothing to refract, the glass takes its tint.
+        col = bgColor.rgb;
     } else {
         col = vec3(0.58, 0.62, 0.70);
     }

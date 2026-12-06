@@ -18,6 +18,8 @@ Item {
     property int screenIndex: -1
 
     property string wallpaperUrl: ""
+    // Set instead of wallpaperUrl when the desktop uses a plain colour.
+    property color wallpaperColor: "transparent"
     // The shape fills this item edge to edge, so it is captured with a
     // transparent border; otherwise the blur has nothing to fall off into
     // along the straight edges and the rim comes out flat.
@@ -32,9 +34,12 @@ Item {
         onNewData: function (source, data) {
             disconnectSource(source);
             try {
-                glass.wallpaperUrl = JSON.parse((data["stdout"] || "").trim()).image || "";
+                var wp = JSON.parse((data["stdout"] || "").trim());
+                glass.wallpaperUrl = wp.image || "";
+                glass.wallpaperColor = wp.color || "transparent";
             } catch (e) {
                 glass.wallpaperUrl = "";
+                glass.wallpaperColor = "transparent";
             }
         }
     }
@@ -122,6 +127,7 @@ Item {
             property real darken: 0.0
             property real tintAmount: 0.3
             property real hasBg: bgImage.status === Image.Ready ? 1.0 : 0.0
+            property color bgColor: glass.wallpaperColor
             fragmentShader: Qt.resolvedUrl("panelglass.frag.qsb")
         }
     }

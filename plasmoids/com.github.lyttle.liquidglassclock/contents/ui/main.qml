@@ -14,6 +14,8 @@ PlasmoidItem {
 
     property string timeText: "10:30"
     property string wallpaperUrl: ""
+    // Set instead of wallpaperUrl when the desktop uses a plain colour.
+    property color wallpaperColor: "transparent"
 
     readonly property string scriptPath: Qt.resolvedUrl("../code/wallpaper.py").toString().replace("file://", "")
     readonly property string containmentId: Plasmoid.containment && Plasmoid.containment.id !== undefined
@@ -45,9 +47,12 @@ PlasmoidItem {
         onNewData: function (source, data) {
             disconnectSource(source);
             try {
-                root.wallpaperUrl = JSON.parse((data["stdout"] || "").trim()).image || "";
+                var wp = JSON.parse((data["stdout"] || "").trim());
+                root.wallpaperUrl = wp.image || "";
+                root.wallpaperColor = wp.color || "transparent";
             } catch (e) {
                 root.wallpaperUrl = "";
+                root.wallpaperColor = "transparent";
             }
         }
     }
@@ -193,6 +198,7 @@ PlasmoidItem {
             property real tintAmount: 0.3
             property real rimStrength: 0.35
             property real hasBg: bgImage.status === Image.Ready ? 1.0 : 0.0
+            property color bgColor: root.wallpaperColor
             fragmentShader: Qt.resolvedUrl("../shaders/glass.frag.qsb")
         }
     }
