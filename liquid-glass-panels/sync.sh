@@ -45,7 +45,7 @@ mkdir -p "$(dirname "$DST")"
 cp -a "$SRC" "$DST" || { remove_override; exit 0; }
 touch "$MARKER"
 mkdir -p "$DST/contents/views/glass"
-cp "$HERE"/glass/GlassBackground.qml "$HERE"/glass/panelglass.frag.qsb "$HERE"/glass/wallpaper.py "$DST/contents/views/glass/"
+cp "$HERE"/glass/GlassBackground.qml "$HERE"/glass/panelglass.frag.qsb "$HERE"/glass/wallpaper.py "$HERE"/glass/pillmask.svg "$DST/contents/views/glass/"
 
 PANELS=""
 [ -f "$HERE/panels" ] && PANELS="$(tr -cs '0-9' ' ' < "$HERE/panels")"
@@ -62,12 +62,14 @@ import_anchor = "import org.kde.plasma.plasmoid\n"
 # The glass goes above the translucent backgrounds and below the opaque ones,
 # so the panel's own "Opaque" setting still covers it.
 block_anchor = "    KSvg.FrameSvgItem {\n        id: floatingOpaqueItem\n"
-for anchor in (import_anchor, block_anchor, "id: translucentItem", "id: floatingTranslucentItem"):
+mask_anchor = "    property var panelMask: "
+for anchor in (import_anchor, block_anchor, mask_anchor, "id: translucentItem", "id: floatingTranslucentItem"):
     if src.count(anchor) != 1:
         sys.exit(f"anchor not found exactly once: {anchor.strip()}")
 
 block = """    // Liquid glass, spliced in by ~/.local/share/liquid-glass-panels/sync.sh
     Glass.GlassBackground {
+        id: liquidGlass
         readonly property bool wanted: WANTED
         anchors.fill: floatingTranslucentItem
         visible: wanted && root.panelOpacity !== 1
@@ -81,6 +83,8 @@ block = """    // Liquid glass, spliced in by ~/.local/share/liquid-glass-panels
 """.replace("WANTED", wanted)
 src = src.replace(import_anchor, import_anchor + 'import "glass" as Glass\n', 1)
 src = src.replace(block_anchor, block + block_anchor, 1)
+# Blur/contrast region follows the glass's pill shape rather than the theme's.
+src = src.replace(mask_anchor, mask_anchor + "(liquidGlass.visible && liquidGlass.pillMask) ? liquidGlass.pillMask : ", 1)
 open(path, "w", encoding="utf-8").write(src)
 EOF
 then

@@ -50,6 +50,12 @@ To glass only some panels, list their containment ids (from
 `echo 23 > ~/.local/share/liquid-glass-panels/panels`. Without that file every
 non-opaque panel gets the glass.
 
+Glassed panels are drawn as pills, with ends that are perfect semicircles, rather than
+with the theme's corners. The blur region and shadow are matched to that shape.
+`glass/pillmask.svg` holds a pill frame for every radius from 4 to 96 px, used for
+the region KWin blurs behind the panel. To keep the theme's corners, set `pill: false` in
+`glass/GlassBackground.qml`.
+
 ### Rebuilding shaders
 
 The `.frag.qsb` files are compiled from the `.frag` sources with Qt's `qsb`, e.g.

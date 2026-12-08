@@ -24,11 +24,13 @@ layout(std140, binding = 0) uniform buf {
     float tintAmount;
     float hasBg;
     vec4 bgColor;
+    float gapShade;
 };
 
 layout(binding = 1) uniform sampler2D maskSharp;
 layout(binding = 2) uniform sampler2D maskBlur;
 layout(binding = 3) uniform sampler2D bgTex;
+layout(binding = 4) uniform sampler2D maskTheme;
 
 // Screen pixel -> wallpaper uv, matching Plasma's "scaled and cropped" fill.
 vec2 screenToBgUv(vec2 sp)
@@ -94,8 +96,16 @@ void main()
     // to get a 0..1 shape whatever the theme's opacity is.
     float bodyA = max(0.05, texture(maskSharp, vec2(0.5)).a);
     float cov = clamp(texture(maskSharp, uv).a / bodyA, 0.0, 1.0);
+
+    // Where the theme's frame reaches past the glass (the corners outside a
+    // pill), KWin's shadow, cut to the theme's shape, doesn't reach. Shade
+    // it so the shadow carries on up to the glass.
+    float themeA = max(0.05, texture(maskTheme, vec2(0.5)).a);
+    float themeCov = clamp(texture(maskTheme, uv).a / themeA, 0.0, 1.0);
+    float gap = gapShade * themeCov * (1.0 - cov);
+
     if (cov <= 0.002) {
-        fragColor = vec4(0.0);
+        fragColor = vec4(0.0, 0.0, 0.0, gap) * qt_Opacity;
         return;
     }
 
@@ -158,5 +168,5 @@ void main()
     col = mix(col, vec3(1.0), tintAmount * 0.06);
     col = clamp(col, 0.0, 1.0);
 
-    fragColor = vec4(col * cov, cov) * qt_Opacity;
+    fragColor = vec4(col * cov, cov + gap) * qt_Opacity;
 }
